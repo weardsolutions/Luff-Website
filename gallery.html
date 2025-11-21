@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - LUFF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="gallery-page.css">
+</head>
+<body>
+    <!-- Top Banner -->
+    <header class="top-banner">
+        <img src="LUFFLOGOMAIN.png" alt="LUFF" class="logo" onclick="window.location.href='index.html'">
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="index.html#about">About</a>
+        </nav>
+    </header>
+
+    <!-- Gallery Page -->
+    <section class="gallery-page">
+        <h1 class="page-title">Gallery</h1>
+
+        <div class="gallery-grid-large">
+            <div class="gallery-item-large" data-index="0"></div>
+            <div class="gallery-item-large" data-index="1"></div>
+            <div class="gallery-item-large" style="background-image: url('gallery1.jpg'); background-size: cover; background-position: center;" data-index="2" data-image="gallery1.jpg"></div>
+            <div class="gallery-item-large" data-index="3"></div>
+            <div class="gallery-item-large" data-index="4"></div>
+            <div class="gallery-item-large" data-index="5"></div>
+            <div class="gallery-item-large" data-index="6"></div>
+            <div class="gallery-item-large" data-index="7"></div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-arrow lightbox-prev" onclick="changeGalleryImage(-1)">‹</button>
+        <div class="lightbox-content">
+            <img class="lightbox-image" id="lightbox-image" src="" alt="Gallery Image">
+        </div>
+        <button class="lightbox-arrow lightbox-next" onclick="changeGalleryImage(1)">›</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 LUFF. All rights reserved.</p>
+        <p class="powered-by">Website powered by WEARD</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="gallery.js"></script>
+</body>
+</html>

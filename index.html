@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUFF - 0.5 Duffle | Premium Lifestyle Gear</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="LUFF-logo.png" alt="LUFF" class="logo-image">
+                </a>
+            </div>
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="index.html" class="nav-home">Home</a>
+                <a href="product.html" class="nav-divider">The 0.5 Duffle</a>
+                <a href="about.html">About</a>
+                <a href="#features">Features</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#" onclick="openCheckoutModal(event)" class="cta-link">Order Now</a>
+            </div>
+            <div class="nav-menu">
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="badge">NOW AVAILABLE</div>
+                <h1 class="hero-title">The 0.5 Duffle</h1>
+                <p class="hero-subtitle">Crafted for adventure. Built to last.</p>
+                <p class="hero-description">
+                    The perfect companion for weekend getaways and daily commutes.
+                    Thoughtfully designed with premium recycled sail materials.
+                </p>
+                <div class="hero-cta">
+                    <a href="#" onclick="openCheckoutModal(event)" class="btn btn-primary">Order Now</a>
+                    <a href="product.html" class="btn btn-secondary">View Product</a>
+                </div>
+                <div class="hero-specs">
+                    <div class="spec">
+                        <span class="spec-value">32L</span>
+                        <span class="spec-label">Capacity</span>
+                    </div>
+                    <div class="spec">
+                        <span class="spec-value">1.2kg</span>
+                        <span class="spec-label">Weight</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="product-images/Bag image 1-Surfboard.png" alt="LUFF 0.5 Duffle">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Engineered for Excellence</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3>Premium Materials</h3>
+                    <p>Hand-made to order from recycled sails: Dacron cloth, carbon race sail cloth, and Weathermax fabric with YKK zippers.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3>Versatile Design</h3>
+                    <p>From gym to office to weekend trips - one bag for all your adventures.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        </svg>
+                    </div>
+                    <h3>Thoughtful Design</h3>
+                    <p>Simple, functional design with spacious main compartment and exterior pockets for easy access.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                    </div>
+                    <h3>Weather Resistant</h3>
+                    <p>DWR coating and weatherproof zippers keep your gear protected in any conditions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">The 0.5 Duffle</h2>
+            <p class="section-subtitle">Every LUFF bag is meticulously handcrafted from recycled sails, combining traditional craftsmanship with sustainable innovation.</p>
+            <div class="gallery-slider">
+                <div class="slider-container">
+                    <div class="slider-track">
+                <div class="gallery-item large">
+                    <img src="product-images/Bag image 2-Bag on Coat Stand.png" alt="LUFF Duffle on coat stand" onclick="openLightbox(this.src)">
+                    <div class="gallery-caption">
+                        <h3>Everyday Essential</h3>
+                        <p>Seamlessly transitions from work to workout</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="product-images/Bag image 3-Bag in back of landrover.png" alt="LUFF Duffle in vehicle" onclick="openLightbox(this.src)">
+                    <div class="gallery-caption">
+                        <h3>Adventure Ready</h3>
+                        <p>Perfect for weekend escapes</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="product-images/Manufacture Shot Sorting Through Recycled Sails.jpeg" alt="Sorting through recycled sails" onclick="openLightbox(this.src)">
+                    <div class="gallery-caption">
+                        <h3>Sourced Sustainably</h3>
+                        <p>Carefully selecting premium recycled sails</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="product-images/Product Design Sketch 1.jpeg" alt="Design sketches" onclick="openLightbox(this.src)">
+                    <div class="gallery-caption">
+                        <h3>Thoughtful Design</h3>
+                        <p>Each detail planned with precision</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="product-images/Manufacture Shot Hand Sewing Straps.jpeg" alt="Hand sewing straps" onclick="openLightbox(this.src)">
+                    <div class="gallery-caption">
+                        <h3>Hand Stitched</h3>
+                        <p>Expert craftsmanship in every seam</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="product-images/Manufacture Shot Adding Clips to the Straps.jpeg" alt="Adding hardware" onclick="openLightbox(this.src)">
+                    <div class="gallery-caption">
+                        <h3>Quality Hardware</h3>
+                        <p>Premium components built to last</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="product-images/Manufacture Shot Sewing Machine.jpeg" alt="Precision sewing" onclick="openLightbox(this.src)">
+                    <div class="gallery-caption">
+                        <h3>Precision Assembly</h3>
+                        <p>Professional-grade construction</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="product-images/Product Design Sketch 2.jpeg" alt="Technical drawings" onclick="openLightbox(this.src)">
+                    <div class="gallery-caption">
+                        <h3>Engineered</h3>
+                        <p>Technical excellence meets style</p>
+                    </div>
+                </div>
+                    </div>
+                </div>
+                <div class="slider-dots" id="galleryDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Order Your 0.5 Duffle Today</h2>
+                <p>Hand-made from recycled sails. Delivered within 7 days.</p>
+                <a href="#" onclick="openCheckoutModal(event)" class="btn btn-primary btn-large">Order Now - £70</a>
+                <p class="cta-note">UK shipping £3. Secure checkout with Stripe.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>LUFF</h3>
+                    <p>Premium lifestyle gear from recycled sails.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="contact.html">Contact</a>
+                    <a href="shipping.html">Shipping Info</a>
+                    <a href="returns.html">Returns</a>
+                    <a href="warranty.html">Warranty</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <a href="about.html">About</a>
+                    <a href="sustainability.html">Sustainability</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LUFF. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" class="lightbox-image" src="" alt="Enlarged view">
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="checkout-modal">
+        <div class="checkout-modal-content">
+            <button class="checkout-modal-close" onclick="closeCheckoutModal()">&times;</button>
+            <div class="checkout-modal-header">
+                <h2>Complete Your Order</h2>
+                <p>The 0.5 Duffle - £70 + £3 shipping</p>
+            </div>
+            <div id="checkout-container">
+                <div class="checkout-loading">
+                    <div class="spinner"></div>
+                    <p>Loading secure checkout...</p>
+                </div>
+            </div>
+            <div class="checkout-modal-footer">
+                <div class="secure-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <span>Secure checkout powered by Stripe</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .checkout-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .checkout-modal.active {
+            display: flex;
+        }
+
+        .checkout-modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .checkout-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            z-index: 10;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .checkout-modal-close:hover {
+            background: #f0f0f0;
+        }
+
+        .checkout-modal-header {
+            padding: 24px 24px 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .checkout-modal-header h2 {
+            font-size: 1.25rem;
+            margin: 0 0 4px 0;
+        }
+
+        .checkout-modal-header p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        #checkout-container {
+            min-height: 400px;
+        }
+
+        .checkout-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            color: #666;
+        }
+
+        .checkout-loading .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #eee;
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .checkout-modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #eee;
+        }
+
+        .checkout-modal-footer .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: #666;
+            justify-content: center;
+        }
+    </style>
+
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        // Stripe Checkout Modal
+        const stripe = Stripe("pk_test_51SQd4xH3tZfCID4aWFRVykwDbS6MF3Qgr563Pj9AnJ9RUUlagakB3p9MWgXza18uRmZzhs9ZEUqidv0SGvTy6yFv00dkG9ggyJ");
+        let checkoutInitialized = false;
+
+        function openCheckoutModal(e) {
+            if (e) e.preventDefault();
+            document.getElementById('checkout-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            if (!checkoutInitialized) {
+                initializeCheckout();
+            }
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        async function initializeCheckout() {
+            try {
+                const fetchClientSecret = async () => {
+                    const response = await fetch("/api/create-checkout-session", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                    });
+
+                    if (!response.ok) throw new Error('Failed to create checkout session');
+                    const { clientSecret } = await response.json();
+                    return clientSecret;
+                };
+
+                const checkout = await stripe.initEmbeddedCheckout({ fetchClientSecret });
+                document.getElementById('checkout-container').innerHTML = '';
+                checkout.mount('#checkout-container');
+                checkoutInitialized = true;
+
+            } catch (error) {
+                console.error('Checkout error:', error);
+                document.getElementById('checkout-container').innerHTML =
+                    '<p style="text-align: center; padding: 40px; color: #666;">Unable to load checkout. Please try again or contact support.</p>';
+            }
+        }
+
+        // Close modal on background click
+        document.getElementById('checkout-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeCheckoutModal();
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeCheckoutModal();
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - LUFF</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        .checkout-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg) var(--spacing-md);
+            min-height: calc(100vh - 200px);
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        @media (min-width: 768px) {
+            .checkout-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .order-summary {
+                order: 2;
+            }
+
+            .checkout-form-container {
+                order: 1;
+            }
+        }
+
+        .order-summary {
+            background: var(--off-white);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+        }
+
+        .order-summary h2 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .product-item {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .product-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: var(--pure-white);
+        }
+
+        .product-details h3 {
+            font-size: 1rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .product-details p {
+            font-size: 0.875rem;
+            color: var(--medium-gray);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .product-price {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .order-totals {
+            border-top: 1px solid var(--light-gray);
+            padding-top: var(--spacing-md);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.9rem;
+        }
+
+        .total-row.final {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .checkout-form-container {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+            border: 1px solid var(--light-gray);
+        }
+
+        .checkout-form-container h2 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        #checkout {
+            min-height: 400px;
+        }
+
+        .checkout-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            color: var(--medium-gray);
+        }
+
+        .checkout-loading .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--light-gray);
+            border-top-color: var(--primary-black);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: var(--spacing-md);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-size: 0.75rem;
+            color: var(--medium-gray);
+            margin-top: var(--spacing-md);
+        }
+
+        .secure-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--medium-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-lg);
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--primary-black);
+        }
+
+        .checkout-error {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: var(--spacing-md);
+            border-radius: 8px;
+            margin-bottom: var(--spacing-md);
+            display: none;
+        }
+
+        .checkout-error.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-light">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="LUFF-logo.png" alt="LUFF" class="logo-image">
+                </a>
+            </div>
+            <div class="nav-menu">
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section" style="padding-top: 100px;">
+        <div class="checkout-container">
+            <a href="product.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to product
+            </a>
+
+            <div class="checkout-grid">
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    <div class="product-item">
+                        <img src="product-images/Bag image 1-Surfboard.png" alt="The 0.5 Duffle">
+                        <div class="product-details">
+                            <h3>The 0.5 Duffle</h3>
+                            <p>Hand-made from recycled sails</p>
+                            <p>32L capacity, 1.2kg</p>
+                            <span class="product-price">£70.00</span>
+                        </div>
+                    </div>
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>Subtotal</span>
+                            <span>£70.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Shipping (UK)</span>
+                            <span>£3.00</span>
+                        </div>
+                        <div class="total-row final">
+                            <span>Total</span>
+                            <span>£73.00</span>
+                        </div>
+                    </div>
+
+                    <div class="secure-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span>Secure checkout powered by Stripe</span>
+                    </div>
+                </div>
+
+                <!-- Stripe Checkout Form -->
+                <div class="checkout-form-container">
+                    <h2>Payment Details</h2>
+                    <div id="checkout-error" class="checkout-error"></div>
+                    <div id="checkout">
+                        <div class="checkout-loading">
+                            <div class="spinner"></div>
+                            <p>Loading secure checkout...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>LUFF</h3>
+                    <p>Premium lifestyle gear from recycled sails.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="contact.html">Contact</a>
+                    <a href="shipping.html">Shipping Info</a>
+                    <a href="returns.html">Returns</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <a href="about.html">About</a>
+                    <a href="sustainability.html">Sustainability</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LUFF. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Stripe Embedded Checkout
+        const stripe = Stripe("pk_test_51SQd4xH3tZfCID4aWFRVykwDbS6MF3Qgr563Pj9AnJ9RUUlagakB3p9MWgXza18uRmZzhs9ZEUqidv0SGvTy6yFv00dkG9ggyJ");
+
+        initialize();
+
+        async function initialize() {
+            try {
+                const fetchClientSecret = async () => {
+                    const response = await fetch("/api/create-checkout-session", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to create checkout session');
+                    }
+
+                    const { clientSecret } = await response.json();
+                    return clientSecret;
+                };
+
+                const checkout = await stripe.initEmbeddedCheckout({
+                    fetchClientSecret,
+                });
+
+                // Clear loading state and mount checkout
+                document.getElementById('checkout').innerHTML = '';
+                checkout.mount('#checkout');
+
+            } catch (error) {
+                console.error('Checkout error:', error);
+                const errorDiv = document.getElementById('checkout-error');
+                errorDiv.textContent = 'Unable to load checkout. Please try again or contact support.';
+                errorDiv.classList.add('show');
+                document.getElementById('checkout').innerHTML = '<p style="text-align: center; color: var(--medium-gray);">Checkout unavailable. Please try again later.</p>';
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

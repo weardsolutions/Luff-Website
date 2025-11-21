@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - LUFF</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .success-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: var(--spacing-2xl) var(--spacing-md);
+            min-height: calc(100vh - 200px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            stroke: white;
+        }
+
+        .success-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .success-message {
+            color: var(--medium-gray);
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.6;
+        }
+
+        .success-email {
+            font-weight: 600;
+            color: var(--primary-black);
+        }
+
+        .order-details {
+            background: var(--off-white);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+            width: 100%;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .order-details h3 {
+            font-size: 1rem;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.9rem;
+        }
+
+        .detail-row span:first-child {
+            color: var(--medium-gray);
+        }
+
+        .success-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            width: 100%;
+        }
+
+        .success-actions .btn {
+            width: 100%;
+        }
+
+        .contact-info {
+            margin-top: var(--spacing-xl);
+            font-size: 0.875rem;
+            color: var(--medium-gray);
+        }
+
+        .contact-info a {
+            color: var(--primary-black);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        .loading-state .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--light-gray);
+            border-top-color: var(--primary-black);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: var(--spacing-md);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-light">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="LUFF-logo.png" alt="LUFF" class="logo-image">
+                </a>
+            </div>
+            <div class="nav-menu">
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Success Section -->
+    <section style="padding-top: 100px;">
+        <!-- Loading State -->
+        <div id="loading" class="success-container">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Confirming your order...</p>
+            </div>
+        </div>
+
+        <!-- Success State -->
+        <div id="success" class="success-container hidden">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h1 class="success-title">Order Confirmed!</h1>
+            <p class="success-message">
+                Thank you for your order! A confirmation email will be sent to
+                <span id="customer-email" class="success-email"></span>.
+            </p>
+
+            <div class="order-details">
+                <h3>Order Details</h3>
+                <div class="detail-row">
+                    <span>Product</span>
+                    <span>The 0.5 Duffle</span>
+                </div>
+                <div class="detail-row">
+                    <span>Shipping</span>
+                    <span>UK Standard (7 days)</span>
+                </div>
+                <div class="detail-row">
+                    <span>Total</span>
+                    <span>£73.00</span>
+                </div>
+            </div>
+
+            <div class="success-actions">
+                <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+                <a href="shipping.html" class="btn btn-secondary">Track Your Order</a>
+            </div>
+
+            <div class="contact-info">
+                <p>Questions about your order? Contact us at <a href="mailto:luffgoods@gmail.com">luffgoods@gmail.com</a></p>
+            </div>
+        </div>
+
+        <!-- Error/Redirect State -->
+        <div id="redirect" class="success-container hidden">
+            <p>Redirecting to checkout...</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>LUFF</h3>
+                    <p>Premium lifestyle gear from recycled sails.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="contact.html">Contact</a>
+                    <a href="shipping.html">Shipping Info</a>
+                    <a href="returns.html">Returns</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <a href="about.html">About</a>
+                    <a href="sustainability.html">Sustainability</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LUFF. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        initialize();
+
+        async function initialize() {
+            const queryString = window.location.search;
+            const urlParams = new URLSearchParams(queryString);
+            const sessionId = urlParams.get('session_id');
+
+            if (!sessionId) {
+                // No session ID, redirect to checkout
+                window.location.replace('/checkout.html');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/session-status?session_id=${sessionId}`);
+                const session = await response.json();
+
+                if (session.status === 'open') {
+                    // Session still open, redirect back to checkout
+                    document.getElementById('loading').classList.add('hidden');
+                    document.getElementById('redirect').classList.remove('hidden');
+                    window.location.replace('/checkout.html');
+                } else if (session.status === 'complete') {
+                    // Payment successful
+                    document.getElementById('loading').classList.add('hidden');
+                    document.getElementById('success').classList.remove('hidden');
+                    document.getElementById('customer-email').textContent = session.customer_email;
+                } else {
+                    // Unknown status
+                    console.error('Unknown session status:', session.status);
+                    window.location.replace('/checkout.html');
+                }
+            } catch (error) {
+                console.error('Error fetching session status:', error);
+                // Show success anyway if we have a session ID (fail gracefully)
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('success').classList.remove('hidden');
+                document.getElementById('customer-email').textContent = 'your email address';
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

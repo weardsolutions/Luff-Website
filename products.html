@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - LUFF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="products-page.css">
+</head>
+<body>
+    <!-- Top Banner -->
+    <header class="top-banner">
+        <img src="LUFFLOGOMAIN.png" alt="LUFF" class="logo" onclick="window.location.href='index.html'">
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="index.html#about">About</a>
+        </nav>
+    </header>
+
+    <!-- Products Page -->
+    <section class="products-page">
+        <h1 class="page-title">Our Collection</h1>
+
+        <div class="products-grid-single">
+            <div class="product-card-full" onclick="goToProduct('bag1')">
+                <div class="product-image-large" style="background-image: url('bag1-1.jpg'); background-size: contain; background-position: center; background-repeat: no-repeat; background-color: white;"></div>
+                <div class="product-details">
+                    <h3 class="product-name-large">bag1</h3>
+                    <p class="product-price-large">£70</p>
+                    <p class="product-description">Premium quality bag designed for the modern adventurer.</p>
+                    <button class="view-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 LUFF. All rights reserved.</p>
+        <p class="powered-by">Website powered by WEARD</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

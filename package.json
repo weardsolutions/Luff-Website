@@ -1,0 +1,9 @@
+{
+  "name": "luff-website",
+  "version": "1.0.0",
+  "description": "LUFF - Premium lifestyle gear from recycled sails",
+  "private": true,
+  "dependencies": {
+    "stripe": "^14.0.0"
+  }
+}
